@@ -2,9 +2,7 @@ package com.morse;
 
 import java.util.Scanner;
 
-import com.morse.decoder.MorseDecoder;
-import com.morse.encoder.MorseEncoder;
-import com.morse.model.MorseDictionary;
+import com.morse.service.MorseService;
  
 // D:\MorsePhone
 // mvn clean compile
@@ -12,10 +10,7 @@ import com.morse.model.MorseDictionary;
 
 public class Main {
     public static void main(String[] args) {
-        MorseDictionary dictionary = new MorseDictionary();
-
-        MorseEncoder encoder = new MorseEncoder(dictionary);
-        MorseDecoder decoder = new MorseDecoder(dictionary);
+        MorseService service = new MorseService();
         
         Scanner scanner =  new Scanner(System.in);
 
@@ -34,7 +29,7 @@ public class Main {
                     String text = scanner.nextLine();
 
                     try {
-                        String morse = encoder.encode(text);
+                        String morse = service.encode(text);
                         System.out.println("Morse: " + morse);
                     } catch (IllegalArgumentException e) {
                         System.out.println("Error: " + e.getMessage());
@@ -45,7 +40,7 @@ public class Main {
                     System.out.print("\nEnter Morse: ");
                     String morseInput = scanner.nextLine();
                     
-                    String decoded = decoder.decode(morseInput);
+                    String decoded = service.decode(morseInput);
                     System.out.println("Text: " + decoded);
                 }
 
