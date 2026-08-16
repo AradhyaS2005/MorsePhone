@@ -24,7 +24,7 @@ public class MorseEncoder {
 
             if(morse == null) {
                 throw new IllegalArgumentException(
-                    "Unsupported character. " + character
+                    "Unsupported character: " + character
                 );
             }
             result.append(morse).append(" ");
