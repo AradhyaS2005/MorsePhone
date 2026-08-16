@@ -18,7 +18,8 @@ public class Main {
             System.out.println("\n====Morse Phone=====");
             System.out.println("1. Encode text to Morse");
             System.out.println("2. Decode Morse to text");
-            System.out.println("3. Exit");
+            System.out.println("3. Play Morse through speaker");
+            System.out.println("4. Exit");
             System.out.print("Enter your choice: ");
 
             String choice = scanner.nextLine();
@@ -43,8 +44,21 @@ public class Main {
                     String decoded = service.decode(morseInput);
                     System.out.println("Text: " + decoded);
                 }
-
+                
                 case "3" -> {
+                    System.out.print("\nEnter text to play: ");
+                    String audioText = scanner.nextLine();
+
+                    try {
+                        System.out.println("Playing Morse...");
+                        service.play(audioText);
+                        System.out.println("Done.");       
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Error: " + e.getMessage());
+                    }
+                }
+
+                case "4" -> {
                     System.out.println("\nGoodbye!");
                     scanner.close();
                     return;
